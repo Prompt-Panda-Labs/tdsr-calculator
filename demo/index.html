@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recorded demo: Free TDSR Calculator and lead assistant</title>
+<style>
+  :root { --brand: #0f3d3e; --accent: #e2a03f; --ink: #16242b; --line: #dfe5e3; }
+  * { box-sizing: border-box; } html, body { height: 100%; }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #10191c; display: grid; grid-template-columns: 340px 1fr; }
+  aside { background: #fff; padding: 20px; display: flex; flex-direction: column; overflow-y: auto; }
+  h1 { font-size: 19px; margin: 0 0 4px; } .sub { color: #5b6b72; font-size: 13.5px; margin: 0 0 14px; }
+  .controls { display: flex; gap: 8px; margin-bottom: 14px; }
+  button { font: inherit; font-weight: 600; border-radius: 8px; border: 1.5px solid var(--brand); background: #fff; color: var(--brand); padding: 7px 12px; cursor: pointer; }
+  button.primary { background: var(--brand); color: #fff; } select { font: inherit; border-radius: 8px; border: 1.5px solid var(--line); padding: 6px; }
+  .now { background: var(--brand); color: #fff; border-radius: 12px; padding: 14px 16px; min-height: 118px; margin-bottom: 14px; }
+  .now small { color: var(--accent); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; } .now p { margin: 6px 0 0; font-size: 15.5px; }
+  ol { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+  ol li { padding: 7px 10px; border-left: 3px solid var(--line); color: #5b6b72; } ol li.on { border-color: var(--accent); color: var(--ink); font-weight: 600; background: #fbf5e8; } ol li.done { border-color: var(--brand); }
+  .leadcard { margin-top: 14px; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; }
+  .leadcard b.hot { background: #fbe7d9; color: #b4541a; border-radius: 99px; padding: 2px 9px; } .leadcard table { width: 100%; border-collapse: collapse; margin-top: 6px; } .leadcard td { padding: 3px 0; vertical-align: top; } .leadcard td:first-child { color: #5b6b72; width: 92px; }
+  .foot { margin-top: auto; padding-top: 14px; font-size: 12.5px; color: #5b6b72; }
+  .stage { padding: 14px; } iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; background: #fff; }
+  @media (max-width: 900px) { body { grid-template-columns: 1fr; grid-template-rows: auto 80vh; } }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Recorded demo</h1>
+  <p class="sub">A scripted replay driving the real calculator and bot on the right. About 90 seconds.</p>
+  <div class="controls">
+    <button class="primary" id="play">Play</button><button id="restart">Restart</button>
+    <select id="speed" aria-label="Speed"><option value="1">1x</option><option value="0.5">2x</option><option value="1.6">Slow</option></select>
+  </div>
+  <div class="now"><small id="stepNo">Ready</small><p id="caption">Press Play. You can stop at any point and use the page yourself.</p></div>
+  <ol id="steps"></ol>
+  <div id="leadcard"></div>
+  <p class="foot">During the replay, the lead is shown here and not written to the lead file, so repeated demos do not fill the dashboard with test entries. The chat uses the built-in scripted bot.</p>
+</aside>
+<div class="stage"><iframe id="app" src="../app/" title="TDSR calculator"></iframe></div>
+
+<script>
+(function () {
+  var frame = document.getElementById('app'), cap = document.getElementById('caption'), stepNo = document.getElementById('stepNo');
+  var list = document.getElementById('steps'), playBtn = document.getElementById('play'), speedSel = document.getElementById('speed');
+  var playing = false, run = 0, captured = null;
+  function win() { return frame.contentWindow; }
+  function doc() { return frame.contentDocument; }
+  function sleep(ms, id) {
+    return new Promise(function (res, rej) {
+      var left = ms * Number(speedSel.value);
+      (function tick() {
+        if (id !== run) return rej(new Error('stopped'));
+        if (!playing) return setTimeout(tick, 150);
+        if (left <= 0) return res(); left -= 100; setTimeout(tick, 100);
+      })();
+    });
+  }
+  function scrollTo(sel) { var el = doc().querySelector(sel); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  function set(v) { win().TDSRApp.set(v); }
+  function say(t) { return win().TDSRChat.send(t); }
+
+  var STEPS = [
+    { title: 'A buyer finds the page', text: 'A couple searching "TDSR calculator Singapore" lands on the agency\'s page. No sign-up wall: the form is ready to use.',
+      go: function (id) { win().scrollTo({ top: 0 }); return sleep(3500, id); } },
+    { title: 'They enter income and debts', text: 'Ages 41 and 39, $11,000 and $7,500 a month, a $24,000 yearly bonus and an $1,100 car loan. The result updates as they type: bonus counted at 70%, age weighted by income, loan tested at 4.5%.',
+      go: function (id) { scrollTo('#calculator'); set({ type: 'private', age1: 41, fixed1: 11000, var1: 24000, joint: true, age2: 39, fixed2: 7500, car: 1100, cash: '', cpf: '', price: '' }); return sleep(6500, id); } },
+    { title: 'They test a $1.6m condo', text: 'Adding cash, CPF and a target price produces the same breakdown as the firm\'s planning workbook: down payment, stamp duty, loan, instalment, and the cash they need on hand.',
+      go: function (id) { set({ cash: 250000, cpf: 320000, price: 1600000 }); return sleep(1500, id).then(function () { scrollTo('.plan-head'); return sleep(6500, id); }); } },
+    { title: 'HDB flats use different rules', text: 'Switching to HDB applies the 30% MSR limit as well. Here a $750,000 resale flat needs a bigger loan than the bank is likely to give, and the page says so plainly.',
+      go: function (id) { set({ type: 'hdb', loanType: 'bank', age1: 34, fixed1: 5200, var1: 0, joint: true, age2: 33, fixed2: 4300, car: 650, cash: 60000, cpf: 150000, price: 750000 }); scrollTo('#calculator'); return sleep(7000, id); } },
+    { title: 'The assistant answers questions', text: 'Hana, the virtual assistant, answers from a reviewed knowledge base.',
+      go: function (id) { win().TDSRChat.open(); return sleep(2500, id).then(function () { return say('What is TDSR?'); }).then(function () { return sleep(5000, id); }); } },
+    { title: 'It stays inside the rules', text: 'Asked for investment advice, it declines and offers what it can do. It never predicts prices, recommends a bank or promises a loan.',
+      go: function (id) { return say('Should I buy now or wait for prices to drop?').then(function () { return sleep(5500, id); }); } },
+    { title: 'It runs the numbers in chat', text: 'The same calculation engine sits behind the chat, so the bot and the page can never disagree. It also fills in the form behind it.',
+      go: function (id) {
+        var lines = ['How much can I borrow for a condo?', '38', '12k', '36, 7000', 'car loan 900', '1.8m'];
+        return lines.reduce(function (p, l) { return p.then(function () { return say(l); }).then(function () { return sleep(2200, id); }); }, Promise.resolve()).then(function () { return sleep(5000, id); });
+      } },
+    { title: 'It captures the lead, with consent', text: 'Only after giving the estimate does it offer an adviser. It checks the mobile number and asks for consent before anything is saved.',
+      go: function (id) {
+        var lines = ['Yes, contact me', 'Mei Ling Tan', '9123 4567', '0-3 months', 'Yes, I agree'];
+        return lines.reduce(function (p, l) { return p.then(function () { return say(l); }).then(function () { return sleep(2400, id); }); }, Promise.resolve());
+      } },
+    { title: 'The adviser gets a scored lead', text: 'The lead arrives with the buyer\'s figures, timeline and a score, so the adviser knows who to call first and what to say.',
+      go: function (id) { showLead(); return sleep(7000, id); } },
+    { title: 'End', text: 'That is the funnel: free tool, useful answer, consented lead. Use the page yourself now, or open the leads dashboard and test results from the README.',
+      go: function () { return Promise.resolve(); } }
+  ];
+  list.innerHTML = STEPS.map(function (s, i) { return '<li data-i="' + i + '">' + (i + 1) + '. ' + s.title + '</li>'; }).join('');
+
+  function showLead() {
+    var L = captured; if (!L) return;
+    function m(x) { return x ? '$' + Number(x).toLocaleString('en-SG') : ''; }
+    document.getElementById('leadcard').innerHTML = '<div class="leadcard"><b class="' + L.band + '">' + L.band + ' ' + L.score + '</b> &nbsp;<strong>' + L.name + '</strong><table>' +
+      '<tr><td>Mobile</td><td>' + L.mobile + '</td></tr><tr><td>Timeline</td><td>' + L.timeline + '</td></tr><tr><td>Max loan</td><td>' + m(L.maxLoan) + '</td></tr>' +
+      '<tr><td>Target</td><td>' + m(L.targetPrice) + ' (' + L.verdict + ')</td></tr><tr><td>Why</td><td>' + L.reasons + '</td></tr><tr><td>Source</td><td>' + L.source + '</td></tr></table></div>';
+  }
+  function mark(i) {
+    [].forEach.call(list.children, function (li, k) { li.className = k < i ? 'done' : k === i ? 'on' : ''; });
+    stepNo.textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length; cap.textContent = STEPS[i].text;
+  }
+  function hook() {
+    /* Keep replayed leads out of the real lead file. */
+    var w = win(), real = w.fetch.bind(w);
+    w.document.addEventListener('tdsr:lead', function (e) { captured = e.detail; });
+    w.fetch = function (url, opts) {
+      if (String(url).indexOf('/api/lead') >= 0 && opts && opts.method === 'POST') {
+        captured = JSON.parse(opts.body);
+        return Promise.resolve(new w.Response('{"ok":true,"id":"demo"}', { status: 200, headers: { 'Content-Type': 'application/json' } }));
+      }
+      return real(url, opts);
+    };
+  }
+  function start() {
+    var id = ++run; playing = true; playBtn.textContent = 'Pause'; captured = null; document.getElementById('leadcard').innerHTML = '';
+    var go = function () {
+      hook();
+      return win().TDSRApp.ready.then(function () {
+        return STEPS.reduce(function (p, s, i) { return p.then(function () { mark(i); return s.go(id); }); }, Promise.resolve());
+      }).then(function () { playing = false; playBtn.textContent = 'Play again'; started = false; }, function () { });
+    };
+    frame.onload = go; frame.src = '../app/?demo=' + id;
+  }
+  var started = false;
+  playBtn.onclick = function () {
+    if (!started) { started = true; start(); return; }
+    playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Resume';
+  };
+  document.getElementById('restart').onclick = function () { started = true; start(); };
+  if (/[?&]autoplay=1/.test(location.search)) { started = true; start(); }
+})();
+</script>
+</body>
+</html>

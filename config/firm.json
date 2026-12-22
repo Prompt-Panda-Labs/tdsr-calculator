@@ -1,0 +1,33 @@
+{
+    "_readme":  "White-label settings. This is a fictional firm for the demo. setup.ps1 can overwrite name, phone, email and colours from the command line.",
+    "name":  "Harbourline Realty",
+    "shortName":  "Harbourline",
+    "tagline":  "Boutique property advisers, Singapore",
+    "ceaLicence":  "DEMO-L0000000X",
+    "phoneDisplay":  "+65 0000 0000",
+    "whatsappNumber":  "",
+    "email":  "hello@harbourline.example",
+    "address":  "1 Demo Street, #01-01, Singapore 000001",
+    "officeHours":  "Mon to Sat, 10am to 7pm",
+    "responseTime":  "within one working day",
+    "botName":  "Hana",
+    "colors":  {
+                   "brand":  "#0f3d3e",
+                   "accent":  "#e2a03f",
+                   "ink":  "#16242b"
+               },
+    "advisers":  [
+                     {
+                         "name":  "Adviser A (demo)",
+                         "ceaReg":  "DEMO-R000001A",
+                         "focus":  "HDB upgraders, resale flats"
+                     },
+                     {
+                         "name":  "Adviser B (demo)",
+                         "ceaReg":  "DEMO-R000002B",
+                         "focus":  "Private condos, new launches"
+                     }
+                 ],
+    "privacyContact":  "dpo@harbourline.example",
+    "demo":  true
+}
