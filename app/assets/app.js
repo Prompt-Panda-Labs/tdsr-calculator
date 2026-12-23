@@ -168,9 +168,15 @@
     document.querySelectorAll('[data-firm]').forEach(function (el) { if (firm[el.dataset.firm]) el.textContent = firm[el.dataset.firm]; });
     if (firm.demo) {
       var bar = document.createElement('p'); bar.className = 'demo-bar';
-      bar.textContent = 'Demo site. ' + firm.name + ' is a fictional agency. Contact details entered here are not saved or sent.';
+      bar.textContent = 'Demo site. ' + firm.name + ' is a demo brand, not a licensed property agency. Contact details entered here are not saved or sent.';
       document.body.insertBefore(bar, document.body.firstChild);
     }
+    document.querySelectorAll('.logo-img').forEach(function (el) { if (firm.logo) el.src = firm.logo; el.hidden = !firm.logo; });
+    document.querySelectorAll('.logo-mark').forEach(function (el) { el.hidden = !!firm.logo; });
+    var themed = firm.theme === 'prompt-pandas';
+    document.getElementById('theme').disabled = !themed;
+    if (!themed) document.getElementById('favicon').remove();
+    if (themed) return;                    /* the brand theme sets its own colours */
     var c = firm.colors || {}, s = document.documentElement.style;
     if (c.brand) s.setProperty('--brand', c.brand); if (c.accent) s.setProperty('--accent', c.accent); if (c.ink) s.setProperty('--ink', c.ink);
   }

@@ -99,11 +99,12 @@
       submitLead: function (lead) { return App.submitLead(lead); }
     });
     panel = el('section', 'cw-panel'); panel.hidden = true; panel.setAttribute('aria-label', 'Chat with ' + name);
-    var head = el('div', 'cw-head'), title = el('div');
+    var head = el('div', 'cw-head'), id = el('div', 'cw-id'), title = el('div');
+    if (f.logo) { var av = el('img', 'cw-avatar'); av.src = f.logo; av.alt = ''; id.appendChild(av); }
     title.appendChild(el('strong', null, name + ' · ' + (f.shortName || f.name || '')));
     title.appendChild(el('small', null, 'Virtual assistant · estimates only'));
     var x = el('button', 'cw-close', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close chat'); x.onclick = close;
-    head.appendChild(title); head.appendChild(x);
+    id.appendChild(title); head.appendChild(id); head.appendChild(x);
     log = el('div', 'cw-log'); log.setAttribute('aria-live', 'polite');
     chipsEl = el('div', 'cw-chips');
     var form = el('form', 'cw-form'); input = el('input'); input.placeholder = 'Type your question'; input.maxLength = 500; input.setAttribute('aria-label', 'Message');

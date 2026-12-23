@@ -1,16 +1,18 @@
 {
-    "_readme":  "White-label settings. This is a fictional firm for the demo. setup.ps1 can overwrite name, phone, email and colours from the command line.",
-    "name":  "Harbourline Realty",
-    "shortName":  "Harbourline",
+    "_readme":  "White-label settings. This is a demo brand, not a licensed property agency. setup.ps1 can overwrite name, phone, email and colours from the command line. While theme is prompt-pandas, the brand theme is used and colors is ignored; setup.ps1 clears theme and logo when you pass a new firm name or colour.",
+    "name":  "Prompt Pandas Realty",
+    "shortName":  "Prompt Pandas",
     "tagline":  "Boutique property advisers, Singapore",
     "ceaLicence":  "DEMO-L0000000X",
     "phoneDisplay":  "+65 0000 0000",
     "whatsappNumber":  "",
-    "email":  "hello@harbourline.example",
+    "email":  "hello@promptpandasrealty.example",
     "address":  "1 Demo Street, #01-01, Singapore 000001",
     "officeHours":  "Mon to Sat, 10am to 7pm",
     "responseTime":  "within one working day",
     "botName":  "Hana",
+    "theme":  "prompt-pandas",
+    "logo":  "assets/brand/panda.png",
     "colors":  {
                    "brand":  "#0f3d3e",
                    "accent":  "#e2a03f",
@@ -28,6 +30,6 @@
                          "focus":  "Private condos, new launches"
                      }
                  ],
-    "privacyContact":  "dpo@harbourline.example",
+    "privacyContact":  "dpo@promptpandasrealty.example",
     "demo":  true
 }
