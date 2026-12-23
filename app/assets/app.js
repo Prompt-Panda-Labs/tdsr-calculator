@@ -4,6 +4,7 @@
   var form = document.getElementById('calc'), leadForm = document.getElementById('lead');
   var out = {}; document.querySelectorAll('[data-out]').forEach(function (el) { out[el.dataset.out] = el; });
   var state = { type: 'private' }, last = null, firm = {}, kb = [];
+  var VERSION = (((document.currentScript || {}).src || '').match(/\?v=\w+/) || [''])[0];   /* set by build-pages.ps1 */
   var BASE = (window.TDSR_BASE || '..').replace(/\/$/, '');
 
   function $(n) { return form.elements[n]; }
@@ -162,7 +163,7 @@
   });
 
   /* ---- config, branding, FAQ ---- */
-  function getJSON(path) { return fetch(BASE + path).then(function (r) { if (!r.ok) throw new Error(path); return r.json(); }); }
+  function getJSON(path) { return fetch(BASE + path + VERSION).then(function (r) { if (!r.ok) throw new Error(path); return r.json(); }); }
   function applyFirm(f) {
     firm = f || {};
     document.querySelectorAll('[data-firm]').forEach(function (el) { if (firm[el.dataset.firm]) el.textContent = firm[el.dataset.firm]; });
