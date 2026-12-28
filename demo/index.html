@@ -3,33 +3,31 @@
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recorded demo: Free TDSR Calculator and lead assistant</title>
-<link rel="icon" type="image/png" href="../app/assets/brand/favicon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@700&display=swap">
+<link rel="icon" type="image/png" href="../assets/brand/favicon.png">
 <style>
-  /* Prompt Pandas brand kit colours and fonts */
-  :root { color-scheme: dark; --brand: #38BDF8; --ink: #F8FAFC; --muted: #CBD5E1; --line: rgba(56, 189, 248, .25); --head: "Space Grotesk", "Segoe UI", sans-serif; }
+  :root { --brand: #0f3d3e; --accent: #e2a03f; --ink: #16242b; --line: #dfe5e3; }
   * { box-sizing: border-box; } html, body { height: 100%; }
-  body { margin: 0; font: 15px/1.5 Inter, "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #050814; display: grid; grid-template-columns: 340px 1fr; }
-  aside { background: #0A192F; border-right: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; overflow-y: auto; }
-  .id { display: flex; align-items: center; gap: 10px; font: 700 16px var(--head); margin-bottom: 16px; } .id img { width: 32px; height: 32px; image-rendering: pixelated; }
-  h1 { font: 700 19px/1.3 var(--head); margin: 0 0 4px; } .sub { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #10191c; display: grid; grid-template-columns: 340px 1fr; }
+  aside { background: #fff; padding: 20px; display: flex; flex-direction: column; overflow-y: auto; }
+  .id { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--brand); margin-bottom: 16px; } .id img { width: 32px; height: 32px; image-rendering: pixelated; }
+  h1 { font-size: 19px; margin: 0 0 4px; } .sub { color: #5b6b72; font-size: 13.5px; margin: 0 0 14px; }
   .controls { display: flex; gap: 8px; margin-bottom: 14px; }
-  button { font: inherit; font-weight: 600; border-radius: 999px; border: 1.5px solid var(--brand); background: transparent; color: var(--brand); padding: 7px 14px; cursor: pointer; }
-  button.primary { background: #1D4ED8; border-color: #1D4ED8; color: #fff; } select { font: inherit; border-radius: 8px; border: 1.5px solid var(--line); padding: 6px; background: #050814; color: var(--ink); }
-  .now { background: linear-gradient(135deg, #1D4ED8, #9333EA); color: #fff; border-radius: 14px; padding: 14px 16px; min-height: 118px; margin-bottom: 14px; }
-  .now small { font-family: "JetBrains Mono", Consolas, monospace; color: #E0F2FE; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; } .now p { margin: 6px 0 0; font-size: 15.5px; }
+  button { font: inherit; font-weight: 600; border-radius: 8px; border: 1.5px solid var(--brand); background: #fff; color: var(--brand); padding: 7px 12px; cursor: pointer; }
+  button.primary { background: var(--brand); color: #fff; } select { font: inherit; border-radius: 8px; border: 1.5px solid var(--line); padding: 6px; }
+  .now { background: var(--brand); color: #fff; border-radius: 12px; padding: 14px 16px; min-height: 118px; margin-bottom: 14px; }
+  .now small { color: var(--accent); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; } .now p { margin: 6px 0 0; font-size: 15.5px; }
   ol { list-style: none; padding: 0; margin: 0; font-size: 14px; }
-  ol li { padding: 7px 10px; border-left: 3px solid var(--line); color: var(--muted); } ol li.on { border-color: #9333EA; color: var(--ink); font-weight: 600; background: rgba(56, 189, 248, .1); } ol li.done { border-color: var(--brand); }
-  .leadcard { margin-top: 14px; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; }
-  .leadcard b.hot { background: rgba(251, 191, 36, .15); color: #FBBF24; border-radius: 99px; padding: 2px 9px; } .leadcard table { width: 100%; border-collapse: collapse; margin-top: 6px; } .leadcard td { padding: 3px 0; vertical-align: top; } .leadcard td:first-child { color: var(--muted); width: 92px; }
-  .foot { margin-top: auto; padding-top: 14px; font-size: 12.5px; color: var(--muted); }
-  .stage { padding: 14px; } iframe { width: 100%; height: 100%; border: 0; border-radius: 14px; background: #050814; }
+  ol li { padding: 7px 10px; border-left: 3px solid var(--line); color: #5b6b72; } ol li.on { border-color: var(--accent); color: var(--ink); font-weight: 600; background: #fbf5e8; } ol li.done { border-color: var(--brand); }
+  .leadcard { margin-top: 14px; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; }
+  .leadcard b.hot { background: #fbe7d9; color: #b4541a; border-radius: 99px; padding: 2px 9px; } .leadcard table { width: 100%; border-collapse: collapse; margin-top: 6px; } .leadcard td { padding: 3px 0; vertical-align: top; } .leadcard td:first-child { color: #5b6b72; width: 92px; }
+  .foot { margin-top: auto; padding-top: 14px; font-size: 12.5px; color: #5b6b72; }
+  .stage { padding: 14px; } iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; background: #fff; }
   @media (max-width: 900px) { body { grid-template-columns: 1fr; grid-template-rows: auto 80vh; } }
 </style>
 </head>
 <body>
 <aside>
-  <div class="id"><img src="../app/assets/brand/panda.png" alt="">Prompt Pandas Realty</div>
+  <div class="id"><img src="../assets/brand/panda.png" alt="">Prompt Pandas Realty</div>
   <h1>Recorded demo</h1>
   <p class="sub">A scripted replay driving the real calculator and bot on the right. About 90 seconds.</p>
   <div class="controls">
@@ -41,7 +39,7 @@
   <div id="leadcard"></div>
   <p class="foot">During the replay, the lead is shown here and not written to the lead file, so repeated demos do not fill the dashboard with test entries. The chat uses the built-in scripted bot.</p>
 </aside>
-<div class="stage"><iframe id="app" src="../app/" title="TDSR calculator"></iframe></div>
+<div class="stage"><iframe id="app" src="../" title="TDSR calculator"></iframe></div>
 
 <script>
 (function () {
@@ -125,7 +123,7 @@
         return STEPS.reduce(function (p, s, i) { return p.then(function () { mark(i); return s.go(id); }); }, Promise.resolve());
       }).then(function () { playing = false; playBtn.textContent = 'Play again'; started = false; }, function () { });
     };
-    frame.onload = go; frame.src = '../app/?demo=' + id;
+    frame.onload = go; frame.src = '../?demo=' + id;
   }
   var started = false;
   playBtn.onclick = function () {

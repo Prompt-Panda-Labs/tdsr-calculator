@@ -1,5 +1,5 @@
 /* One-line embed for any website (WordPress, Wix, Webflow, plain HTML):
-     <script src="https://YOUR-HOST/app/embed.js" data-height="1500"></script>
+     <script src="https://YOUR-HOST/embed.js" data-height="1500"></script>
    Drops the calculator and chat bot into the page, in an iframe, where the script tag sits. */
 (function () {
   var s = document.currentScript, src = s.src.replace(/embed\.js(\?.*)?$/, 'index.html');

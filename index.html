@@ -1,1 +1,196 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Free TDSR Calculator Singapore</title><meta http-equiv="refresh" content="0; url=app/"></head><body><a href="app/">Open the calculator</a></body></html>
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free TDSR Calculator Singapore: Calculate Mortgage Affordability</title>
+<link rel="canonical" href="https://prompt-panda-labs.github.io/tdsr-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prompt Pandas">
+<meta property="og:title" content="Free TDSR Calculator Singapore">
+<meta property="og:description" content="See the largest home loan you are likely to get, and the property price that goes with it. Private property and HDB flats.">
+<meta property="og:url" content="https://prompt-panda-labs.github.io/tdsr-calculator/">
+<meta property="og:image" content="https://prompt-panda-labs.github.io/tdsr-calculator/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>window.TDSR_BASE = ".";</script>
+<meta name="description" content="Free TDSR and MSR calculator for Singapore home buyers. Work out your maximum home loan and property price for private property and HDB flats in under a minute.">
+<link rel="stylesheet" href="assets/styles.css?v=06bb72c5bc">
+<link rel="stylesheet" href="assets/designs.css?v=06bb72c5bc">
+<script src="assets/theme.js?v=06bb72c5bc"></script>
+<link rel="icon" type="image/png" href="assets/brand/favicon.png?v=06bb72c5bc" id="favicon">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="#"><img class="logo-img" src="assets/brand/panda.png?v=06bb72c5bc" width="32" height="32" alt=""><span class="logo-mark" aria-hidden="true" hidden></span><span data-firm="name">Prompt Pandas Realty</span></a>
+    <nav class="top-nav">
+      <a href="#calculator">Calculator</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
+      <a class="btn btn-ghost" href="#lead" data-firm-phone>Talk to an adviser</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <p class="eyebrow">Updated for <span data-rates="reviewed">2026</span> MAS and HDB rules</p>
+      <div class="theme-picker" id="theme-picker"><button type="button" class="theme-btn" aria-expanded="false" aria-controls="theme-menu">Change theme</button></div>
+    </div>
+    <h1>Free TDSR Calculator Singapore: Calculate Mortgage Affordability</h1>
+    <p class="lede">See the largest home loan a lender is likely to offer and the property price that goes with it. Private property and HDB flats. No sign-up needed to see your result.</p>
+  </div>
+</section>
+
+<section class="wrap grid" id="calculator">
+  <form class="card form" id="calc" autocomplete="off" novalidate>
+    <div class="tabs" role="tablist" aria-label="Property type">
+      <button type="button" role="tab" class="tab is-on" data-type="private" aria-selected="true">Private property</button>
+      <button type="button" role="tab" class="tab" data-type="hdb" aria-selected="false">HDB flat</button>
+    </div>
+
+    <div class="hdb-only row2" hidden>
+      <label>Loan from
+        <select name="loanType"><option value="bank">Bank loan</option><option value="hdb">HDB housing loan</option></select>
+      </label>
+      <label>Household
+        <select name="household"><option value="family">Family</option><option value="extended">Extended family</option><option value="single">Single</option></select>
+      </label>
+    </div>
+
+    <fieldset>
+      <legend>You</legend>
+      <div class="row3">
+        <label>Age<input name="age1" type="number" inputmode="numeric" min="21" max="75" value="35"></label>
+        <label>Monthly fixed income<span class="money"><input name="fixed1" type="number" inputmode="numeric" min="0" step="100" value="8000"></span></label>
+        <label>Yearly bonus or commission<span class="money"><input name="var1" type="number" inputmode="numeric" min="0" step="1000" value="0"></span></label>
+      </div>
+    </fieldset>
+
+    <label class="check"><input type="checkbox" name="joint"> I am buying with someone else</label>
+    <fieldset class="joint-only" hidden>
+      <legend>Co-borrower</legend>
+      <div class="row3">
+        <label>Age<input name="age2" type="number" inputmode="numeric" min="21" max="75" value="33"></label>
+        <label>Monthly fixed income<span class="money"><input name="fixed2" type="number" inputmode="numeric" min="0" step="100" value="6000"></span></label>
+        <label>Yearly bonus or commission<span class="money"><input name="var2" type="number" inputmode="numeric" min="0" step="1000" value="0"></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Monthly repayments you already have</legend>
+      <div class="row3">
+        <label>Credit cards<span class="money"><input name="creditCard" type="number" inputmode="numeric" min="0" step="50" value="0"></span></label>
+        <label>Car loan<span class="money"><input name="car" type="number" inputmode="numeric" min="0" step="50" value="0"></span></label>
+        <label>Other loans<span class="money"><input name="other" type="number" inputmode="numeric" min="0" step="50" value="0"></span></label>
+      </div>
+      <div class="row2">
+        <label>Existing home loan instalments<span class="money"><input name="propertyLoans" type="number" inputmode="numeric" min="0" step="50" value="0"></span></label>
+        <label>Home loans still outstanding
+          <select name="outstandingHomeLoans"><option value="0">None</option><option value="1">One</option><option value="2">Two or more</option></select>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Your funds and target <span class="opt">optional</span></legend>
+      <div class="row3">
+        <label>Cash savings<span class="money"><input name="cash" type="number" inputmode="numeric" min="0" step="1000"></span></label>
+        <label>CPF Ordinary Account<span class="money"><input name="cpf" type="number" inputmode="numeric" min="0" step="1000"></span></label>
+        <label>Price you have in mind<span class="money"><input name="price" type="number" inputmode="numeric" min="0" step="10000"></span></label>
+      </div>
+    </fieldset>
+
+    <details class="adv">
+      <summary>More options</summary>
+      <div class="row3">
+        <label>Buyer profile
+          <select name="residency"><option value="SC">Singapore Citizen</option><option value="PR">Permanent Resident</option><option value="FR">Foreigner</option></select>
+        </label>
+        <label>Homes you already own
+          <select name="propertiesOwned"><option value="0">None</option><option value="1">One</option><option value="2">Two or more</option></select>
+        </label>
+        <label>Loan structure
+          <select name="tenureMode"><option value="standard">Standard tenure, higher loan</option><option value="extended">Longer tenure, lower loan</option></select>
+        </label>
+      </div>
+      <div class="row3">
+        <label>Your loan interest rate (% a year)<input name="rate" type="number" inputmode="decimal" min="0" max="15" step="0.05" placeholder="2.4"></label>
+        <label>Pledged deposits<span class="money"><input name="pledgedAssets" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></span></label>
+        <label>Unpledged deposits<span class="money"><input name="unpledgedAssets" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></span></label>
+      </div>
+      <div class="row3 hdb-only" hidden>
+        <label>CPF housing grants<span class="money"><input name="grants" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></span></label>
+      </div>
+    </details>
+  </form>
+
+  <aside class="card result" id="result" aria-live="polite">
+    <p class="result-label">You could buy up to</p>
+    <p class="result-big" data-out="maxPrice">$0</p>
+    <p class="result-sub" data-out="summary"></p>
+
+    <div class="meters" data-out="meters"></div>
+    <table class="kv" data-out="table"></table>
+    <div data-out="plan"></div>
+    <ul class="notes" data-out="notes"></ul>
+
+    <form class="lead" id="lead" novalidate>
+      <h2>Get the full breakdown from an adviser</h2>
+      <p>A licensed adviser will send your figures with stamp duty, cash and CPF split, and bank options. Free, no obligation.</p>
+      <div class="row2">
+        <label>Name<input name="name" required maxlength="80" autocomplete="name"></label>
+        <label>Mobile<input name="mobile" required inputmode="tel" maxlength="16" placeholder="9123 4567" autocomplete="tel"></label>
+      </div>
+      <div class="row2">
+        <label>Email <span class="opt">optional</span><input name="email" type="email" maxlength="120" autocomplete="email"></label>
+        <label>When are you buying?
+          <select name="timeline"><option>0-3 months</option><option>3-6 months</option><option>6-12 months</option><option>Just exploring</option></select>
+        </label>
+      </div>
+      <label class="check"><input type="checkbox" name="consent" required> <span>I agree that <span data-firm="name">Prompt Pandas Realty</span> may contact me by phone, WhatsApp or email about this enquiry.</span></label>
+      <button class="btn" type="submit">Send me my breakdown</button>
+      <p class="lead-msg" role="status"></p>
+    </form>
+  </aside>
+</section>
+
+<section class="wrap why" id="hdb-vs-private">
+  <div class="card">
+    <h2>Why is the HDB figure lower than private property?</h2>
+    <p>HDB flats have an extra rule. For private property, all your monthly debts together can take up to <strong>55%</strong> of your income (TDSR). For an HDB flat, your home loan alone must also stay within <strong>30%</strong> of your income (MSR). That smaller monthly instalment means a smaller loan, and so a lower price. The rule is there to keep public housing buyers from over-borrowing.</p>
+    <p>Loan length matters too. To borrow up to 75% of the price, a loan for an HDB flat can run up to 25 years, compared with 30 years for a bank loan on private property.</p>
+    <div data-out="compare"></div>
+    <p class="why-foot">The limit is on your loan, not on the flat you can buy. With more cash or CPF, you can buy at a higher price. Add yours under "Your funds and target" to see the difference.</p>
+  </div>
+</section>
+
+<section class="wrap how" id="how">
+  <h2>How the calculator works</h2>
+  <div class="how-grid">
+    <div><h3>1. Income, as a bank sees it</h3><p>Fixed pay counts in full. Bonuses, commission and rent count at 70%. For two buyers, the calculator uses your income-weighted average age to set the loan tenure.</p></div>
+    <div><h3>2. The 55% rule (TDSR)</h3><p>All your monthly debt repayments, including the new home loan, must stay within 55% of gross monthly income. The new loan is tested at a higher interest rate than today's: at least 4% under MAS rules, and 4.5% in this calculator for private property.</p></div>
+    <div><h3>3. The 30% rule for HDB (MSR)</h3><p>For an HDB flat, home loan repayments must also stay within 30% of gross monthly income. HDB housing loans are tested at 3%.</p></div>
+    <div><h3>4. Loan size to price</h3><p>Banks lend up to 75% of the price for a first home loan. If you enter cash and CPF, the calculator checks that you can cover the down payment, stamp duty and legal fees.</p></div>
+  </div>
+</section>
+
+<section class="wrap faq" id="faq">
+  <h2>Common questions</h2>
+  <div data-out="faq"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><strong data-firm="name">Prompt Pandas Realty</strong> · CEA licence <span data-firm="ceaLicence"></span> · <span data-firm="address"></span></p>
+    <p class="small">This calculator gives an estimate for general information only. It is not a loan offer, an approval in principle, or financial advice. Banks and HDB make the final assessment using your full credit record. Figures are based on rules reviewed on <span data-rates="reviewedFull"></span>. We collect your contact details only when you submit the form or share them in chat, and use them only to respond to your enquiry. To withdraw consent, write to <span data-firm="privacyContact"></span>.</p>
+  </div>
+</footer>
+
+<script src="assets/tdsr-engine.js?v=06bb72c5bc"></script>
+<script src="assets/app.js?v=06bb72c5bc"></script>
+<script src="assets/bot-brain.js?v=06bb72c5bc"></script>
+<script src="assets/chat-widget.js?v=06bb72c5bc"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
   var form = document.getElementById('calc'), leadForm = document.getElementById('lead');
   var out = {}; document.querySelectorAll('[data-out]').forEach(function (el) { out[el.dataset.out] = el; });
   var state = { type: 'private' }, last = null, firm = {}, kb = [];
-  var VERSION = (((document.currentScript || {}).src || '').match(/\?v=\w+/) || [''])[0];   /* set by build-pages.ps1 */
+  var VERSION = (((document.currentScript || {}).src || '').match(/\?v=\w+/) || [''])[0];   /* set by cloudflare/build.sh */
   var BASE = (window.TDSR_BASE || '..').replace(/\/$/, '');
 
   function $(n) { return form.elements[n]; }
@@ -174,12 +174,8 @@
     }
     document.querySelectorAll('.logo-img').forEach(function (el) { if (firm.logo) el.src = firm.logo; el.hidden = !firm.logo; });
     document.querySelectorAll('.logo-mark').forEach(function (el) { el.hidden = !!firm.logo; });
-    var themed = firm.theme === 'prompt-pandas';
-    document.getElementById('theme').disabled = !themed;
-    if (!themed) document.getElementById('favicon').remove();
-    if (themed) return;                    /* the brand theme sets its own colours */
-    var c = firm.colors || {}, s = document.documentElement.style;
-    if (c.brand) s.setProperty('--brand', c.brand); if (c.accent) s.setProperty('--accent', c.accent); if (c.ink) s.setProperty('--ink', c.ink);
+    if (!firm.logo) document.getElementById('favicon').remove();
+    if (window.TDSRTheme) TDSRTheme.setFirmColors(firm.colors);
   }
   function applyRates(r) {
     TDSR.configure(r);
