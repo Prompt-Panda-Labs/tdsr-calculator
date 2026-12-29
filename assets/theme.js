@@ -1,11 +1,11 @@
 /* The "Change theme" button. Each theme is a full page design (layout, type, shapes) written in designs.css.
-   Loaded in <head> so a saved choice applies before the page paints. "Classic" is styles.css with the colours in config/firm.json.
+   Loaded in <head> so a saved choice applies before the page paints. "Classic" uses the colours in config/firm.json; styles.css is the base all designs share.
    To add a design: add a line here and a [data-theme="id"] block in designs.css. thumb = small layout sketch: x, y, width, height, colour. */
 (function () {
   'use strict';
   var KEY = 'tdsr-theme', root = document.documentElement;
   var DESIGNS = [
-    { id: 'classic', name: 'Classic', note: 'Banner with two cards', bg: '#f5f3ee', thumb: [[0, 0, 44, 15, 'brand'], [5, 10, 19, 19, '#fff'], [26, 10, 13, 19, '#fff']] },
+    { id: 'classic', name: 'Classic', note: 'Housing estate, bold result', bg: '#ffffff', thumb: [[0, 0, 44, 16, '#bfe8fa'], [22, 6, 6, 10, '#f2705c'], [29, 3, 5, 13, '#3d8fd1'], [35, 7, 6, 9, '#ffc93c'], [5, 13, 17, 16, '#fff'], [5, 13, 17, 3, '#d3dfe3'], [24, 13, 15, 16, 'brand']], font: 'Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;600;700' },
     { id: 'magazine', name: 'Magazine', note: 'Large headline, one column', bg: '#fcfbf8', thumb: [[14, 3, 16, 2, '#1c1a17'], [6, 8, 32, 5, '#1c1a17'], [11, 16, 22, 5, '#8c1c13'], [11, 24, 22, 1, '#8b8577'], [11, 28, 22, 1, '#8b8577']], font: 'Newsreader:ital,wght@0,400;0,500;0,600;1,400' },
     { id: 'dashboard', name: 'Dashboard', note: 'Side menu and panels', bg: '#eef1f6', thumb: [[0, 0, 10, 32, '#182230'], [13, 4, 15, 7, '#fff'], [13, 13, 15, 7, '#fff'], [13, 22, 15, 7, '#fff'], [30, 4, 11, 25, '#fff'], [30, 4, 11, 8, '#1d57b0']], font: 'IBM+Plex+Sans:wght@400;600;700' },
     { id: 'night', name: 'Night', note: 'Dark split screen', bg: '#16191c', thumb: [[0, 0, 18, 32, '#0b0c0e'], [3, 8, 11, 3, '#f2eee6'], [3, 13, 8, 3, '#f2eee6'], [22, 5, 16, 5, '#e3c48d'], [22, 14, 18, 14, '#33393e']], font: 'Marcellus&family=Mulish:wght@400;600;700' },
@@ -29,7 +29,7 @@
 
   function sketch(d) {
     return '<svg class="theme-thumb" viewBox="0 0 44 32" aria-hidden="true"><rect width="44" height="32" fill="' + d.bg + '"/>' + d.thumb.map(function (r) {
-      return '<rect x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '" rx="' + (d.id === 'pocket' ? 2 : 0) + '" style="fill:' + (r[4] === 'brand' ? 'var(--classic-brand, #0f3d3e)' : r[4]) + '"/>';
+      return '<rect x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '" rx="' + (d.id === 'pocket' ? 2 : 0) + '" style="fill:' + (r[4] === 'brand' ? 'var(--classic-brand, #0a5468)' : r[4]) + '"/>';
     }).join('') + '</svg>';
   }
   function build() {

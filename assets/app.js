@@ -32,10 +32,20 @@
       '<div class="meter-bar"><div class="meter-fill' + (used > limit + 1e-9 ? ' over' : '') + '" style="width:' + w + '%"></div></div></div>';
   }
 
+  /* One month's income as a bar: repayments you have, the largest new home loan, and what is left. */
+  function split(used, home, income) {
+    used = Math.min(1, used); home = Math.min(1 - used, home);
+    var parts = [['debt', 'Repayments now', used], ['home', 'New home loan', home], ['rest', 'Left for you', 1 - used - home]];
+    return '<div class="split"><p>Where ' + money(income) + ' a month could go</p><div class="split-bar">' +
+      parts.map(function (x) { return '<i class="' + x[0] + '" style="width:' + (x[2] * 100).toFixed(2) + '%"></i>'; }).join('') + '</div><ul>' +
+      parts.map(function (x) { return '<li class="' + x[0] + '">' + x[1] + '<strong>' + money(x[2] * income) + '</strong></li>'; }).join('') + '</ul></div>';
+  }
+
   function render() {
     var input = readInput(), r = TDSR.calculate(input), c = r.chosen, p = r.profile, isHdb = r.type === 'hdb';
     last = { input: input, result: r };
     out.maxPrice.textContent = money(Math.floor(c.maxPrice / 1000) * 1000);
+    out.peek.textContent = out.maxPrice.textContent;
     document.querySelector('.result-label').textContent = c.limitedBy === 'funds' ? 'With the cash and CPF you entered, you could buy up to' : 'You could buy up to';
     out.summary.innerHTML = c.maxLoan > 0 && c.limitedBy === 'funds'
       ? 'Your income supports a loan of up to <strong>' + money(c.maxLoan) + '</strong> over <strong>' + c.years + ' years</strong>, enough for a home of about <strong>' + money(Math.floor(c.maxPriceByLoan / 1000) * 1000) + '</strong>. But the ' + money(c.fundsEntered) + ' of cash and CPF you entered covers the down payment, stamp duty and legal fees only up to the price above. With about <strong>' + money(Math.ceil(c.fundsGap / 1000) * 1000) + '</strong> more' + (c.cashGap > 0 ? ' (at least ' + money(Math.ceil(c.cashGap / 1000) * 1000) + ' of it in cash)' : '') + ', you could reach ' + money(Math.floor(c.maxPriceByLoan / 1000) * 1000) + '. At ' + money(Math.floor(c.maxPrice / 1000) * 1000) + ' you would borrow only about ' + money(c.ltv * c.maxPrice) + '.'
@@ -49,7 +59,7 @@
       m += meter('TDSR with this home', r.plan.tdsr, r.limits.tdsr);
       if (isHdb) m += meter('MSR with this home', r.plan.msr, r.limits.msr);
     } else {
-      m += meter('Debt repayments today (TDSR)', r.usedTdsr, r.limits.tdsr);
+      m += p.income > 0 ? split(r.usedTdsr, c.maxInstalment / p.income, p.income) : '';
     }
     out.meters.innerHTML = m;
 
@@ -98,12 +108,13 @@
     if (h.profile.income <= 0) { out.compare.innerHTML = ''; return; }
     function r3(k, x, y) { return '<tr><td>' + k + '</td><td>' + x + '</td><td>' + y + '</td></tr>'; }
     function k(x) { return money(Math.floor(x / 1000) * 1000); }
-    out.compare.innerHTML = '<table><caption>Your figures side by side, before cash and CPF</caption><tr><th></th><th>HDB flat (' + (h.scheme === 'hdbLoan' ? 'HDB loan' : 'bank loan') + ')</th><th>Private property</th></tr>' +
+    var top = Math.max(a.maxPriceByLoan, b.maxPriceByLoan, 1);
+    function bar(cls, name, x) { return '<div class="cmp ' + cls + '"><span>' + name + '</span><strong>' + k(x) + '</strong><i style="width:' + (x / top * 100).toFixed(1) + '%"></i></div>'; }
+    out.compare.innerHTML = '<p class="cmp-title">Price your income supports</p>' + bar('hdb', 'HDB flat', a.maxPriceByLoan) + bar('private', 'Private property', b.maxPriceByLoan) + '<table><caption>Your figures side by side, before cash and CPF</caption><tr><th></th><th>HDB flat (' + (h.scheme === 'hdbLoan' ? 'HDB loan' : 'bank loan') + ')</th><th>Private property</th></tr>' +
       r3('Most you can pay each month', money(a.maxInstalment), money(b.maxInstalment)) +
       r3('Loan length', a.years + ' years', b.years + ' years') +
       r3('Interest rate used for the test', pct(a.stressRate), pct(b.stressRate)) +
-      r3('Maximum loan', k(a.maxLoan), k(b.maxLoan)) +
-      r3('Price that loan supports', k(a.maxPriceByLoan), k(b.maxPriceByLoan)) + '</table>';
+      r3('Maximum loan', k(a.maxLoan), k(b.maxLoan)) + '</table>';
   }
   function num(x) { x = Number(x); return isFinite(x) && x > 0 ? x : 0; }
 
@@ -198,6 +209,9 @@
     getJSON('/config/firm.json').then(applyFirm).catch(function () {}),
     getJSON('/knowledge/faq.json').then(function (d) { renderFaq(d.items); }).catch(function () {})
   ]).then(function () { setType('private'); render(); });
+
+  /* Phones: the figure stays in view at the bottom until the result itself is on screen. */
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { document.body.classList.toggle('result-seen', e[e.length - 1].isIntersecting || e[e.length - 1].boundingClientRect.top < 0); }).observe(document.querySelector('.result-big'));
 
   /* Public hooks used by the chat bot, the embed and the recorded demo. */
   window.TDSRApp = {

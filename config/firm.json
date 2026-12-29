@@ -12,7 +12,7 @@
   "responseTime": "within one working day",
   "botName": "Hana",
   "logo": "assets/brand/panda.png",
-  "colors": { "brand": "#0f3d3e", "accent": "#e2a03f", "ink": "#16242b" },
+  "colors": { "brand": "#0a5468", "accent": "#ffc93c", "ink": "#14272e" },
   "advisers": [
     { "name": "Adviser A (demo)", "ceaReg": "DEMO-R000001A", "focus": "HDB upgraders, resale flats" },
     { "name": "Adviser B (demo)", "ceaReg": "DEMO-R000002B", "focus": "Private condos, new launches" }
