@@ -1,0 +1,50 @@
+name: Deploy to SiteGround
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-siteground-tdsr
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stage files to publish
+        run: |
+          set -euo pipefail
+          rm -rf _deploy && mkdir _deploy
+          rsync -a \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='siteground/' \
+            --exclude='_deploy/' \
+            --exclude='*.md' \
+            ./ _deploy/
+          cp siteground/.htaccess _deploy/.htaccess
+          test -f _deploy/index.html
+          echo "Staged $(find _deploy -type f | wc -l) files, $(du -sh _deploy | cut -f1)"
+
+      - name: Add SSH key
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.SITEGROUND_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p 18765 -H "${{ secrets.SITEGROUND_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Upload to public_html/tdsr-calculator/
+        run: |
+          set -euo pipefail
+          # The folder name is fixed here on purpose: a mistyped secret cannot
+          # point --delete at the WordPress root.
+          TARGET="${{ secrets.SITEGROUND_WEBROOT }}/tdsr-calculator/"
+          rsync -az --delete \
+            -e "ssh -p 18765 -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            _deploy/ "${{ secrets.SITEGROUND_USER }}@${{ secrets.SITEGROUND_HOST }}:$TARGET"
+          echo "Deployed to $TARGET"
